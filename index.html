@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b29">
+  <meta name="description" content="Wakeon-Lab, calculatrice scientifique bilingue, graphiques et outils mathématiques.">
+  <title>Wakeon-Lab — Calculatrice scientifique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Wakeon-Lab accueil">
+      <img src="assets/logo-wakeon.png" alt="Logo Wakeon">
+      <span>Wakeon<span class="brand-accent">-Lab</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Outils mathématiques">
+      <button class="nav-link active" data-panel="calculator" data-i18n="navCalculator">Calculatrice</button>
+      <button class="nav-link" data-panel="graph" data-i18n="navGraph">Graphiques</button>
+      <button class="nav-link" data-panel="geometry" data-i18n="navGeometry">Géométrie</button>
+      <button class="nav-link" data-panel="statistics" data-i18n="navStatistics">Statistiques</button>
+      <button class="nav-link" data-panel="currency" data-i18n="navCurrency">Devises</button>
+      <button class="nav-link" data-panel="scanner" data-i18n="navScanner">Scanner & résoudre</button>
+    </nav>
+    <label class="language-switch">
+      <span class="sr-only">Language</span>
+      <select id="language">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">VOTRE ESPACE MATHÉMATIQUE</span></div>
+        <h1 data-i18n="headline">Les maths, <span>sans limites.</span></h1>
+        <p data-i18n="subheadline">Du calcul rapide à l’exploration scientifique, tout au même endroit.</p>
+      </div>
+      <div class="intro-mark" aria-hidden="true">∑<span>π</span></div>
+    </section>
+
+    <section class="tool-panel active" id="panel-calculator">
+      <div class="panel-heading">
+        <div><p class="section-kicker" data-i18n="workspace">ESPACE DE TRAVAIL</p><h2 data-i18n="scientificCalculator">Calculatrice scientifique</h2></div>
+        <div class="angle-toggle" aria-label="Mode angulaire"><button class="mode-btn selected" data-angle="DEG">DEG</button><button class="mode-btn" data-angle="RAD">RAD</button></div>
+      </div>
+      <div class="calculator-layout">
+        <div class="calculator-card">
+          <label class="display-label" for="expression" data-i18n="expression">EXPRESSION</label>
+          <input id="expression" class="expression" autocomplete="off" spellcheck="false" placeholder="Ex. : sin(30) + 2^3" aria-label="Expression mathématique">
+          <div class="result-row"><span data-i18n="result">Résultat</span><output id="result">0</output></div>
+          <p id="calc-error" class="inline-error" role="alert"></p>
+          <div class="keypad" id="keypad">
+            <button class="key key-soft" data-action="clear">AC</button><button class="key key-soft" data-insert="(">(</button><button class="key key-soft" data-insert=")">)</button><button class="key key-op" data-insert="÷">÷</button><button class="key key-fn" data-insert="sin(">sin</button>
+            <button class="key" data-insert="7">7</button><button class="key" data-insert="8">8</button><button class="key" data-insert="9">9</button><button class="key key-op" data-insert="×">×</button><button class="key key-fn" data-insert="cos(">cos</button>
+            <button class="key" data-insert="4">4</button><button class="key" data-insert="5">5</button><button class="key" data-insert="6">6</button><button class="key key-op" data-insert="−">−</button><button class="key key-fn" data-insert="tan(">tan</button>
+            <button class="key" data-insert="1">1</button><button class="key" data-insert="2">2</button><button class="key" data-insert="3">3</button><button class="key key-op" data-insert="+">+</button><button class="key key-fn" data-insert="sqrt(">√</button>
+            <button class="key key-fn" data-insert="π">π</button><button class="key" data-insert="0">0</button><button class="key" data-insert=".">.</button><button class="key key-op" data-insert="^">xʸ</button><button class="key key-fn" data-insert="log(">log</button>
+            <button class="key key-fn" data-insert="asin(">sin⁻¹</button><button class="key key-fn" data-insert="abs(">|x|</button><button class="key key-fn" data-insert="!">n!</button><button class="key key-fn" data-insert="e">e</button><button class="key key-equals" data-action="calculate">=</button>
+          </div>
+          <div class="keypad-hint"><span class="keyboard-icon">↵</span><span data-i18n="keyboardHint">Entrée pour calculer · fonctions accessibles au clavier</span></div>
+        </div>
+        <aside class="history-card">
+          <div class="history-heading"><div><p class="section-kicker" data-i18n="recent">RÉCENT</p><h3 data-i18n="history">Historique</h3></div><button id="clear-history" class="text-button" data-i18n="clear">Effacer</button></div>
+          <div id="history-list" class="history-list"><p class="empty-state" data-i18n="emptyHistory">Vos calculs apparaîtront ici.</p></div>
+          <div class="history-foot"><span class="history-indicator"></span><span data-i18n="localHistory">Historique conservé sur cet appareil</span></div>
+        </aside>
+      </div>
+      <p class="engine-note" data-i18n="engineNote">Calculs scientifiques propulsés par Math.js · Les expressions sont évaluées localement dans votre navigateur.</p>
+    </section>
+
+    <section class="tool-panel" id="panel-graph">
+      <div class="panel-heading"><div><p class="section-kicker" data-i18n="visualize">VISUALISER</p><h2 data-i18n="functionPlotter">Traceur de fonctions</h2></div><span class="panel-icon">⌁</span></div>
+      <div class="graph-controls">
+        <label class="field-label" for="graph-function" data-i18n="functionOfX">FONCTION f(x)</label>
+        <div class="graph-input-row"><span class="function-prefix">f(x) =</span><input id="graph-function" class="text-input" value="sin(x)" spellcheck="false"><button id="plot-button" class="primary-button" data-i18n="plot">Tracer la courbe <span>↗</span></button></div>
+        <div class="range-controls"><label><span data-i18n="xMin">x minimum</span><input id="x-min" type="number" value="-10" step="any"></label><label><span data-i18n="xMax">x maximum</span><input id="x-max" type="number" value="10" step="any"></label><label class="check-label"><input id="graph-degrees" type="checkbox"><span data-i18n="graphDegrees">Angles en degrés</span></label></div>
+        <p id="graph-error" class="inline-error" role="alert"></p>
+      </div>
+      <div id="plot" class="plot-area" aria-label="Graphique de la fonction"></div>
+      <p class="helper-text" data-i18n="graphHelp">Exemples : x^2 - 3*x, cos(x), exp(-x^2), 1/x. Utilisez x comme variable.</p>
+    </section>
+
+    <section class="tool-panel" id="panel-geometry">
+      <div class="panel-heading"><div><p class="section-kicker" data-i18n="measure">MESURER</p><h2 data-i18n="geometryTools">Géométrie & mesures</h2></div><span class="panel-icon">△</span></div>
+      <div class="geometry-layout">
+        <div class="geometry-card">
+          <label class="field-label" for="shape" data-i18n="chooseShape">CHOISIR UNE FORME</label>
+          <select id="shape" class="text-input">
+            <option value="rectangle" data-i18n="rectangle">Rectangle</option><option value="circle" data-i18n="circle">Cercle</option><option value="triangle" data-i18n="triangle">Triangle</option><option value="cube" data-i18n="cube">Cube</option><option value="sphere" data-i18n="sphere">Sphère</option><option value="cylinder" data-i18n="cylinder">Cylindre</option>
+          </select>
+          <div id="dimension-fields" class="dimension-fields"></div>
+          <button id="geometry-button" class="primary-button full-button" data-i18n="calculateMeasure">Calculer les mesures <span>↗</span></button>
+          <p id="geometry-error" class="inline-error" role="alert"></p>
+        </div>
+        <div class="geometry-results"><div class="result-card"><span id="measure-one-label" data-i18n="area">Aire</span><strong id="measure-one">—</strong><small data-i18n="squareUnits">unités²</small></div><div class="result-card"><span id="measure-two-label" data-i18n="perimeter">Périmètre</span><strong id="measure-two">—</strong><small data-i18n="linearUnits">unités</small></div><div class="result-card"><span id="measure-three-label" data-i18n="volume">Volume</span><strong id="measure-three">—</strong><small data-i18n="cubicUnits">unités³</small></div><p class="helper-text geometry-note" data-i18n="geometryHelp">Saisissez les dimensions dans la même unité pour obtenir des mesures cohérentes.</p></div>
+      </div>
+    </section>
+
+    <section class="tool-panel" id="panel-statistics">
+      <div class="panel-heading"><div><p class="section-kicker" data-i18n="analyze">ANALYSER</p><h2 data-i18n="statisticalTools">Outils statistiques</h2></div><span class="panel-icon">σ</span></div>
+      <div class="stats-layout">
+        <div class="stats-input-card"><label class="field-label" for="data-values" data-i18n="dataset">JEU DE DONNÉES</label><textarea id="data-values" class="text-input data-textarea" placeholder="12, 18, 18, 24, 31, 42"></textarea><p class="helper-text" data-i18n="dataHelp">Séparez les valeurs par des espaces, des virgules ou des points-virgules.</p><button id="stats-button" class="primary-button full-button" data-i18n="analyzeData">Analyser les données <span>↗</span></button><p id="stats-error" class="inline-error" role="alert"></p></div>
+        <div class="stats-results" id="stats-results"><div class="stat-item"><span data-i18n="count">Effectif</span><strong id="stat-count">—</strong></div><div class="stat-item"><span data-i18n="mean">Moyenne</span><strong id="stat-mean">—</strong></div><div class="stat-item"><span data-i18n="median">Médiane</span><strong id="stat-median">—</strong></div><div class="stat-item"><span data-i18n="stdDev">Écart-type</span><strong id="stat-std">—</strong></div><div class="stat-item"><span data-i18n="minimum">Minimum</span><strong id="stat-min">—</strong></div><div class="stat-item"><span data-i18n="maximum">Maximum</span><strong id="stat-max">—</strong></div><div class="stat-item"><span data-i18n="q1">1er quartile</span><strong id="stat-q1">—</strong></div><div class="stat-item"><span data-i18n="q3">3e quartile</span><strong id="stat-q3">—</strong></div></div>
+      </div>
+    </section>
+
+    <section class="tool-panel" id="panel-currency">
+      <div class="panel-heading"><div><p class="section-kicker" data-i18n="exchange">CONVERTIR</p><h2 data-i18n="currencyTitle">Convertisseur de devises</h2></div><span class="panel-icon">¤</span></div>
+      <div class="currency-layout">
+        <div class="currency-card">
+          <label class="field-label" for="currency-amount" data-i18n="amount">MONTANT</label>
+          <input id="currency-amount" class="text-input currency-amount" type="number" min="0" step="any" value="100">
+          <div class="currency-pair">
+            <label><span class="field-label" data-i18n="fromCurrency">DE</span><select id="currency-from" class="text-input"></select></label>
+            <button id="swap-currencies" class="swap-button" type="button" aria-label="Inverser les devises">⇄</button>
+            <label><span class="field-label" data-i18n="toCurrency">VERS</span><select id="currency-to" class="text-input"></select></label>
+          </div>
+          <button id="convert-currency" class="primary-button full-button" data-i18n="convert">Convertir <span>↗</span></button>
+        </div>
+        <div class="currency-result-card">
+          <span class="field-label" data-i18n="convertedAmount">MONTANT CONVERTI</span>
+          <strong id="currency-result">—</strong>
+          <span id="currency-equation" class="currency-equation"></span>
+          <p id="currency-status" class="currency-status" role="status" data-i18n="currencyLoading">Chargement des taux de change…</p>
+        </div>
+      </div>
+      <p class="helper-text" data-i18n="currencyHelp">Taux de référence indicatifs, mis à jour quotidiennement. Une connexion Internet est nécessaire.</p>
+    </section>
+
+    <section class="tool-panel" id="panel-scanner">
+      <div class="panel-heading"><div><p class="section-kicker" data-i18n="importSolve">IMPORTER & RÉSOUDRE</p><h2 data-i18n="scanTitle">Scanner un exercice</h2></div><span class="panel-icon">⌕</span></div>
+      <div class="scanner-layout">
+        <label class="upload-zone" for="file-input"><span class="upload-icon">↑</span><strong data-i18n="dropFile">Choisissez un fichier à analyser</strong><span data-i18n="fileTypes">Images, PDF ou fichier texte · traitement local</span><span class="upload-button" data-i18n="chooseFile">Parcourir les fichiers</span><input id="file-input" type="file" accept="image/*,.pdf,.txt,.csv"></label>
+        <div class="scan-content"><div class="scan-status" id="scan-status" role="status" data-i18n="scanReady">En attente d’un fichier</div><label class="field-label" for="scan-text" data-i18n="extractedText">TEXTE EXTRAIT / ÉNONCÉ</label><textarea id="scan-text" class="text-input scan-textarea" placeholder="Le texte reconnu apparaîtra ici. Vous pouvez aussi coller un énoncé ou une équation."></textarea><div class="scan-actions"><button id="solve-button" class="primary-button" data-i18n="findSolutions">Rechercher des solutions <span>↗</span></button></div><div id="solution-output" class="solution-output" aria-live="polite"></div></div>
+      </div>
+      <p class="privacy-note"><span>◈</span><span data-i18n="privacy">Vos fichiers sont analysés localement dans votre navigateur ; ils ne sont pas envoyés à un serveur.</span></p>
+    </section>
+
+    <footer><span>WAKEON-LAB</span><span data-i18n="footerNote">Explorer · comprendre · calculer</span><span class="footer-colors"><i></i><i></i><i></i></span></footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.2/lib/browser/math.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
